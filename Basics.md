@@ -125,7 +125,7 @@ With an interpolation you can insert the value saved in an variable into a strin
    console.log('The best football team in Germany is' + bestFootballTeam '. They won ' + title ' title.')
    ``` 
 
-* JS ES 6 yinterpolation:     
+* JS ES 6 interpolation:     
 
    ```javascript
    let bestFootballTeam = 'BVB';
