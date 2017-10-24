@@ -66,7 +66,7 @@ let lastGame = 'BVB won';
 
   while (lastGame === 'BVB won' || lastGame === 'BVB played a tie') {
     console.log(`last game result: ${lastGame}`);
-    lastGame = gameResult[Math.floor(Math.random() * 4)];
+    lastGame = gameResult[Math.floor(Math.random() * 3)]; // index will either be 0 or 1 or 2.
   }
   
 console.log(`Oh no, finally BVB lost the last game!`)
