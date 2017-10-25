@@ -1,10 +1,10 @@
 An object is a representation of a 'real thing' within the physical world. Examples are for instance a book, a restaurant or a bike. JS objects are containers that can store data and functions.   
 
-9.1 Characteristics of objects 
-9.2 Accessing data 
-9.3 Methods 
-9.4 `this` keyword
-9.5 Getters and setters 
+9.1 Characteristics of objects      
+9.2 Accessing data      
+9.3 Methods       
+9.4 `this` keyword       
+9.5 Getters and setters       
 
 ## 9.1 Characteristics of objects 
 
@@ -67,4 +67,24 @@ console.log(bikeFrame);
 // output: 
 { black: 1000, white: 800 }
 { black: 1000, white: 2000, blue: 500 }
+```
+
+## 9.3 Methods 
+When objects have so called key-function pairs, we call the function a method. Since ES6 methods can easily be added to a function. The syntax is: `methodName () { return XYZ }`
+
+```javascript
+const player = {
+  name: 'Marco Reus',
+  position: 'midfield',
+  club: 'BVB',
+  age: 28,
+  intro () {
+      return `Hi my name is ${this.name}. I am ${this.age} play ${this.position} at ${this.club}.`;
+    }
+}
+
+console.log(player.intro());
+
+// output:
+Hi my name is Marco Reus. I am 28 play midfield at BVB.
 ```
