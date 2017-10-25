@@ -1,4 +1,4 @@
-An object is a representation of a 'real thing' within the physical world. Examples are for instance a book, a restaurant or a bike. JS objects are containers that can store data and functions.   
+An object is a collection of properties anproperties are a link between a name and a value. Think of an object as a representation of a 'real thing' within the physical world. A `book` can be an object with a `price: 19` and a `title: 'Riding your bike around the world'` as properties.    
 
 9.1 Characteristics of objects      
 9.2 Accessing data      
@@ -122,4 +122,6 @@ const player = {
 
 console.log(player.intro());
 console.log(player.sayHello());
-```
+```   
+
+## 9.5 Getters and setters
