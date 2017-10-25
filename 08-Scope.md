@@ -2,7 +2,6 @@ Scope refers to where a variable can be accessed in a program. Variables can be 
 
 * 8.1 Global scope
 * 8.2 Block scope
-* 8.3 Keyword `this`
 
 ## 8.1 Global scope
 
@@ -16,7 +15,3 @@ Scope refers to where a variable can be accessed in a program. Variables can be 
 * a block refers to the `{}` braces of a **function**, a **loop**, or an **if/else statement** and serves as an important structural marker for our code
 * block scope means, that a variable defined inside a block is **only available within the `{}` braces of the block**
 * block scope is a powerful tool in JavaScript, since it allows us to define variables with precision and do not pollute the global namespace
-
-## 8.3 Keyword `this`
-
-coming soon 
