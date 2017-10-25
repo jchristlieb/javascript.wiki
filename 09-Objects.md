@@ -78,13 +78,48 @@ const player = {
   position: 'midfield',
   club: 'BVB',
   age: 28,
+  nationalPlayer: true,
+  
+  hello () { return `Hi, I am Marco Reus` },
+  
+}
+
+console.log(player.hello());
+
+// output:
+Hi, I am Marco Reus
+```
+
+## 9.4 `this` keyword
+
+`this` is linked to the scope. It refers to the current object. Make sure you understand the concept behind `this` very well, as it empowers your objects in terms of flexibility.  
+
+* `this.keyName` **inside** an object is the same as `objectName.keyName` **outside** an object
+
+Have a look at this example, it enables the power of `this`:    
+
+
+```javascript
+const player = {
+  name: 'Marco Reus',
+  position: 'midfield',
+  club: 'BVB',
+  age: 28,
+  nationalPlayer: true,
+  
   intro () {
       return `Hi my name is ${this.name}. I am ${this.age} play ${this.position} at ${this.club}.`;
+    },
+    
+  sayHello() {
+    if(this.nationalPlayer) {
+      return 'I am playing for the national team, too';
+    } else {
+      return 'I am not yet invited to represent my country on the pitch.';
     }
+  }
 }
 
 console.log(player.intro());
-
-// output:
-Hi my name is Marco Reus. I am 28 play midfield at BVB.
+console.log(player.sayHello());
 ```
