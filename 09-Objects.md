@@ -22,3 +22,49 @@ const bikeFrame = {
   weight: 10
 };
 ```
+
+## 9.2 Accessing data
+You can access data from an object with the **dot notation** or **bracket notation** approach. 
+
+* **dot notation:** calling the objectName and the keyName separated by a `.`
+   * `bikeFrame.name`
+* **bracket notation:** calling the objectName followed by the keyName in `[]`
+   * `bikeFrame['name']`
+   * the advantage of the bracket notation is that we can also use variables inside the brackets to select the keys of an object. **Attention**, do not use `''` when you call a variable.  
+      * `objectName[variable]`
+      
+```javascript
+let color = 'black';
+
+const bikeFrame = {
+  black: 1000,
+  white: 800
+};
+
+console.log(`The bikeframe costs ${bikeFrame[color]} €`);
+
+// output: The bikeframe costs 1000 €
+```    
+
+You may also **add** or **edit** properties within objects. This also works with **dot notation** and **bracket notation**. Comparable to accessing data in an object. 
+
+```javascript
+const bikeFrame = {
+  black: 1000,
+  white: 800
+};
+
+console.log(bikeFrame);
+
+// adding a property with the key blue and a value of 500
+bikeFrame.blue = 500;
+
+// editing the property with the key white to the value 2000 (from 800)
+bikeFrame['white'] = 2000;
+
+console.log(bikeFrame);
+
+// output: 
+{ black: 1000, white: 800 }
+{ black: 1000, white: 2000, blue: 500 }
+```
