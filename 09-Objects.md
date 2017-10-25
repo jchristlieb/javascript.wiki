@@ -1,16 +1,19 @@
 An object is a collection of properties anproperties are a link between a name and a value. Think of an object as a representation of a 'real thing' within the physical world. A `book` can be an object with a `price: 19` and a `title: 'Riding your bike around the world'` as properties.    
 
-9.1 Characteristics of objects      
+9.1 Introduction to objects      
 9.2 Accessing data      
 9.3 Methods       
 9.4 `this` keyword       
 9.5 Getters and setters       
 
-## 9.1 Characteristics of objects 
+## 9.1 Introduction to objects 
+Objects are characterized by:
 
 * data we store in objects are not ordered 
 * objects are **mutable**, that means you can change them after they are created 
 * objects can store any kind of data like **strings, numbers, booleans, arrays, functions, methods** and even other **objects**
+
+**Tip:** A great introduction to objects in JavaScript can be found on the [MDN](https://developer.mozilla.org/de/docs/Web/JavaScript/Guide/Mit_Objekten_arbeiten). 
 
 An example of an JavaScript object:      
 
@@ -125,3 +128,39 @@ console.log(player.sayHello());
 ```   
 
 ## 9.5 Getters and setters
+Getter and setter allow us to process data before accessing or setting property values. Advantages of using getter and setter are:
+
+* check if new data is valid before setting a property
+   * e.g. data must be a number, string, etc 
+* perform action on the data while getting or setting a property 
+* control which properties can be set an retrieved 
+   * e.g. the latest value of an array variable
+
+Here is an example for a setter that validates the input of `_age` before setting it:    
+
+```javascript
+let person = {
+  firstname: 'Jan',
+  lastname: 'Christlieb',
+  _age: 32,
+  
+  set age(ageIn){
+    if(typeof ageIn === 'number') {
+      this._age =ageIn;
+    } else {
+      console.log('Invalid input: Age must be a number');
+      return 'Invalid input';
+    }
+  }
+};
+
+console.log(person._age);
+person.age = 'zwanzig';
+person.age = 20;
+console.log(person['_age']);
+
+//output:
+32
+Invalid input: Age must be a number
+20
+```
