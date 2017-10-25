@@ -15,7 +15,7 @@ Objects are characterized by:
 
 **Tip:** A great introduction to objects in JavaScript can be found on the [MDN](https://developer.mozilla.org/de/docs/Web/JavaScript/Guide/Mit_Objekten_arbeiten). 
 
-An example of an JavaScript object:      
+An example of a JavaScript object:      
 
 ```javascript
 const bikeFrame = {
@@ -136,7 +136,12 @@ Getter and setter allow us to process data before accessing or setting property 
 * control which properties can be set an retrieved 
    * e.g. the latest value of an array variable
 
-Here is an example for a setter that validates the input of `_age` before setting it:    
+### 9.5.1 Assigning a property to a setter method
+
+Here is an example for a setter that validates the input of `_age` before setting it: 
+* the `_` indicates that a variable may not be accessed directly 
+* `set age()` is the setter method, which accepts `ageIn` as the variable
+* `this._age = ageIn` ensures that the value of `ageIn` will become the new `_age` (if it is a number)    
 
 ```javascript
 let person = {
@@ -163,4 +168,34 @@ console.log(person['_age']);
 32
 Invalid input: Age must be a number
 20
+```   
+### 9.5.2 Accessing a property with a getter method
+
+```javascript
+let person = {
+  _firstname: 'Jan',
+  _lastname: 'Christlieb',
+  _age: 32,
+  
+  set age(ageIn){
+    if(typeof ageIn === 'number') {
+      this._age =ageIn;
+    } else {
+      console.log('Invalid input: Age must be a number');
+      return 'Invalid input';
+    }
+  },
+  
+  get age() {
+    console.log(`${this._firstname} ${this._lastname} ist ${this._age} jung.`);
+    return this._age;
+  },
+  
+};
+
+console.log(person.age);
+
+//output:
+Jan Christlieb ist 32 jung.
+32
 ```
