@@ -83,6 +83,15 @@ Player { _name: 'Messi', _club: 'FC Barcelona', _goals: 7 }
    * **method call:** instanceName.metodName(); -> `Messi.addGoals(2);`
    * **property call:** instanceName.propertyName; -> `console.log(Messi.goals);`
 
+### 10.3.1 Static Methods
+Static method** is a way to apply a specific method to a specific class only. This means the static method can not be called by any instance of this class. 
+
+* a **static method** must be initiated with the keyword `static`
+* it can be called with `className.methodName()` but **not** with `childName.methodName()`
+
+**Attention**: unable to provide a working example ...
+
+
 ## 10.4 Inheritance
 Inheritance can be used when multiple classes share the same properties or methods. With inheritance we decrease the amount of code that need to be written. 
 
@@ -103,4 +112,12 @@ Striker {
   _club: undefined,
   _goals: undefined,
   _position: 'Striker' }
-```
+```    
+
+* expand a parent class to child class with the keywords `extends` and `super`
+   * `extends` makes the properties and methods of the parent class available to the child class
+   * `super()` calls the constructor of the parent class and hands the arguments of the child class over to the parent constructor and runs it for the particular child class
+* a new instance is called with the keyword `new`
+   * `const Werner = new Striker ('Timo Werner', 'Striker');`
+
+
