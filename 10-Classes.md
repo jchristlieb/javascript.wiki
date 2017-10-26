@@ -68,11 +68,39 @@ console.log(Messi);
 
 Messi.addGoals(2);
 console.log(Messi);
+console.log(Messi.goals);
+
 
 //output: 
 Player { _name: 'Messi', _club: 'FC Barcelona', _goals: 5 }
 Player { _name: 'Messi', _club: 'FC Barcelona', _goals: 7 }
+7
 ```    
 
 * note that the properties are prepended by an `_`
 * `addGoals(newGoals)` is a method that accepts the argument `newGoals` and adds the value to the value of `this._goals`
+* note that the syntax for calling methods and properties didn't change compared to calls on objects
+   * **method call:** instanceName.metodName(); -> `Messi.addGoals(2);`
+   * **property call:** instanceName.propertyName; -> `console.log(Messi.goals);`
+
+## 10.4 Inheritance
+Inheritance can be used when multiple classes share the same properties or methods. With inheritance we decrease the amount of code that need to be written. 
+
+```javascript
+class Striker extends Player {
+  constructor(name, position) {
+    super (name);
+    this._position = position;
+  }
+}
+
+const Werner = new Striker ('Timo Werner', 'Striker');
+console.log(Werner);
+
+// output: 
+Striker {
+  _name: 'Timo Werner',
+  _club: undefined,
+  _goals: undefined,
+  _position: 'Striker' }
+```
