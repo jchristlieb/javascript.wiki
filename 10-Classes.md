@@ -35,3 +35,44 @@ console.log(Messi);
 // output: 
 Player { name: 'Messi', club: 'FC Barcelona' }
 ```  
+
+## 10.3 Methods
+Class methods and getter/setter syntax is the same as it is for objects. With one exception: **you can not include commas between methods!** 
+
+In the following example we add getter methods for name and goals scored:    
+
+```javascript
+class Player {
+  constructor(name, club, goals) {
+    this._name = name;
+    this._club = club;
+    this._goals = goals;
+  }
+    
+    get name() {
+      return this._name;
+    }
+    
+    get goals() {
+      return this._goals;
+    }
+    
+    addGoals(newGoal) {
+      this._goals += newGoal;
+    }
+    
+}
+
+const Messi = new Player('Messi', 'FC Barcelona', 5);
+console.log(Messi);
+
+Messi.addGoals(2);
+console.log(Messi);
+
+//output: 
+Player { _name: 'Messi', _club: 'FC Barcelona', _goals: 5 }
+Player { _name: 'Messi', _club: 'FC Barcelona', _goals: 7 }
+```    
+
+* note that the properties are prepended by an `_`
+* `addGoals(newGoals)` is a method that accepts the argument `newGoals` and adds the value to the value of `this._goals`
